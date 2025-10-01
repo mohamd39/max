@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>معهد ماكس الوطني للتدريب</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      /* ألوان مستوحاة من النسبة الذهبية: ذهبي - أزرق داكن - رمادي فاتح */
+      --gold:#c99b42;            /* ذهبي */
+      --gold-dark:#b38234;
+      --navy:#0f3b5a;            /* أزرق داكن */
+      --bg:#f6f8fb;              /* خلفية هادئة */
+      --muted:#6b6b6b;
+      --container:61.8vw;       /* استخدام النسبة الذهبية للعرض */
+      --radius:20px;
+    }
+
+    *{box-sizing:border-box}
+    body{font-family:'Cairo',system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:var(--bg); margin:0; color:var(--navy);}
+
+    header{display:flex;align-items:center;justify-content:space-between;padding:24px 4vw;background:linear-gradient(90deg, rgba(15,59,90,0.98), rgba(12,47,73,0.95));color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 8px 20px rgba(15,59,90,0.18)}
+    .logo-box{display:flex;align-items:center;gap:16px}
+    .logo-box img{height:70px;width:70px;object-fit:contain;border-radius:12px;background:#fff;padding:6px}
+    .site-title{font-weight:800;font-size:20px}
+
+    nav a{color:rgba(255,255,255,0.92);text-decoration:none;margin-left:18px;font-weight:600}
+
+    main{display:flex;justify-content:center;padding:56px 20px}
+    .card{width:var(--container);background:white;border-radius:var(--radius);box-shadow:0 20px 50px rgba(12,47,73,0.08);overflow:hidden;display:grid;grid-template-columns:1fr 420px;gap:0}
+
+    /* العمود الكبير - النسبة الذهبية */
+    .hero{padding:48px 56px}
+    .hero h1{font-size:46px;margin:0 0 12px;line-height:1.02;color:var(--navy);font-weight:800;letter-spacing:0.4px;animation:slideIn 900ms ease both}
+    .hero p.lead{font-size:20px;color:var(--muted);margin:12px 0 22px;line-height:1.7}
+
+    .big-cta{display:inline-block;background:var(--gold);color:#08202b;padding:20px 36px;border-radius:14px;font-weight:800;font-size:20px;text-decoration:none;box-shadow:0 10px 30px rgba(201,155,66,0.18);transform:translateY(0);transition:transform .25s ease, box-shadow .25s ease}
+    .big-cta:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(15,59,90,0.12)}
+
+    .meta{margin-top:20px;font-size:16px;color:var(--muted)}
+
+    /* العمود الجانبي */
+    aside{background:linear-gradient(180deg, #fbfbfb, #fff);padding:28px;border-left:1px solid #f1f3f6}
+    .logo-place{display:flex;flex-direction:column;align-items:center;gap:12px}
+    .logo-placeholder{width:180px;height:180px;border-radius:14px;border:2px dashed #e6e9ef;display:flex;align-items:center;justify-content:center;background:#fff}
+    .logo-placeholder img{max-width:160px;max-height:160px}
+    .upload-hint{font-size:13px;color:var(--muted);text-align:center}
+
+    .info{margin-top:18px;font-weight:600}
+    .info p{margin:6px 0;color:var(--muted);font-size:14px}
+
+    /* قائمة الكورسات */
+    .courses{margin-top:28px}
+    .courses h3{margin:0 0 12px;font-size:18px;color:var(--navy)}
+    .course-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .course-item{background:linear-gradient(180deg,#fff,#fcfcfc);padding:10px 12px;border-radius:10px;border:1px solid #f2f4f7;font-weight:600}
+
+    /* footer داخل البطاقة */
+    .card-footer{padding:20px 56px;border-top:1px solid #f2f4f7;grid-column:1 / -1;display:flex;justify-content:space-between;align-items:center}
+    .contact{font-weight:700}
+    .address{font-size:14px;color:var(--muted)}
+
+    /* انيميشنات */
+    @keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+    .floating{animation:float 3.2s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+
+    /* استجابة */
+    @media (max-width:980px){
+      .card{grid-template-columns:1fr;}
+      aside{order:2}
+      .hero h1{font-size:34px}
+    }
+    @media (max-width:520px){
+      :root{--container:92vw}
+      header .logo-box img{height:56px;width:56px}
+      .hero h1{font-size:28px}
+      .big-cta{width:100%;text-align:center}
+      .course-list{grid-template-columns:1fr}
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-box">
+      <div class="logo-placeholder" style="width:64px;height:64px;border-radius:10px;background:#fff;padding:6px">
+        <!-- ضع هنا ملف اللوجو باسم logo.png في نفس المجلد -->
+        <img src="2.jpg" alt="لوجو المعهد" onerror="this.style.opacity=.35;this.style.filter='grayscale(1)';this.alt='لوضع اللوجو'"/>
+      </div>
+      <div>
+        <div class="site-title">مركز ماكس الوطني للتدريب</div>
+        <div style="font-size:12px;opacity:.9">18 سنوات من التدريب المتواصل</div>
+      </div>
+    </div>
+    <nav>
+      <li class="nav-item">
+  <a class="nav-link" href="news.html">الأخبار</a>
+</li>
+      <a href="about.html"> عن المركز </a>
+      <a href="#courses">الكورسات</a>
+      <a href="https://wa.me/qr/CNPZHAC4PEVQD1"> على الواتساب  اتصل بنا</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card" role="main">
+      <div class="hero">
+        <h1 class="floating">أهلاً وسهلاً بـ <span style="color:var(--gold)">مركز ماكس الوطني</span> — مركز التدريب المهني والمهارات</h1>
+        <p class="lead"> ثمانية عشر من سنوات من العطاء والتدريب الواقعي. نسعى لبناء مهارات العملية والمهنية للشباب وإكسابهم شهادات معتمدة تفتح لهم أبواب عمل وتطوير الذات.</p>
+
+        <p class="meta">في السودان اليوم؛ التدريب المهني أصبح ركيزة أساسية لتمكين الشباب، تحسين فرص التوظيف، ودعم الاقتصاد المحلّي. نحن نركز على التدريب التطبيقي، شهادات موثقة، ومدربين ذوي خبرة عملية.</p>
+
+        <div style="margin-top:28px">
+          <a class="big-cta" id="openForm" href="#">سجّل الآن — نموذج التسجيل</a>
+        </div>
+
+        <div style="margin-top:28px">
+          <h3 id="about">لماذا التدريب مهم؟</h3>
+          <p style="color:var(--muted);line-height:1.7">التدريب المهني يؤهل الخريج لسوق العمل الفعلي: يوفر مهارات تقنية وسلوكية (soft skills)، يقلّل البطالة، ويرفع من قابلية الحصول على دخل ثابت. في بيئتنا السودانية نعمل على تصميم مناهج متوافقة مع احتياجات السوق المحلي والإقليمي.</p>
+        </div>
+
+        <div class="courses" id="courses">
+          <h3>بعض الكورسات المتاحة</h3>
+          <div class="course-list">
+            <div class="course-item">شبكات وتقنية</div>
+            <div class="course-item">حاسوب وICDL</div>
+            <div class="course-item">محاسبة إلكترونية</div>
+            <div class="course-item">إدارة أعمال</div>
+            <div class="course-item">الصحة النفسية</div>
+            <div class="course-item">اللغة الإنجليزية</div>
+            <div class="course-item">التنمية البشرية</div>
+            <div class="course-item">الإسعافات الأولية</div>
+            <div class="course-item">المزيد من الدورات المعتمدة والوثائق الرسمية</div>
+          </div>
+        </div>
+
+      </div>
+
+      <aside>
+        <div class="logo-place">
+          <div class="logo-placeholder" title="صورة شعار المعهد">
+            <img src="2.jpg" alt="لوغو المعهد"/>
+          </div>
+          <div class="upload-hint">لوضع لوجو المعهد: استبدل ملف <code>logo.png</code> في نفس مجلد الصفحة</div>
+        </div>
+
+        <div class="info">
+          <div style="font-size:15px;font-weight:800">تفاصيل التواصل</div>
+          <p class="address">أم درمان، الحارة 21، جوار مستشفى الوالدين، شمال طرمبة حلايب القديمة</p>
+          <p class="contact">الهاتف: +249 11 950 8477</p>
+
+          <div style="margin-top:14px">
+            <div style="font-weight:700;margin-bottom:8px">ساعات العمل</div>
+            <div style="color:var(--muted);font-size:14px">السبت - الخميس: 9 صباحاً - 6 مساءً<br>الجمعة: إجازة</div>
+          </div>
+
+        </div>
+
+        <div style="margin-top:18px">
+          <small style="color:var(--muted);font-size:13px">شهادات معتمدة وموثقة — تواصل معنا لمزيد من التفاصيل حول اعتمادات كل دورة</small>
+        </div>
+      </aside>
+
+      <div class="card-footer">
+        <div>
+          <div style="font-size:14px;color:var(--muted)">مركز ماكس الوطني للتدريب — 18 سنوات خبرة</div>
+        </div>
+        <div style="text-align:right">
+          <div class="contact">الموقع: أم درمان — الحارة 21</div>
+          <div class="address">الهاتف: 0119508477 </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    // استبدل الرابط هنا برابط Google Form الخاص بيك
+    const googleFormUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSeS70JJMCcl4uYcWdhhoRKECBNS-1R1ViuM8GnTMmjSZ2fBKQ/viewform?usp=header';
+    document.getElementById('openForm').addEventListener('click', function(e){
+      e.preventDefault();
+      window.open(googleFormUrl, '_blank');
+    });
+
+    // لو عايز معاينة للوجو عبر رفعه (اختياري) لو الصفحة تُستخدم محلياً
+    function readLogo(input){
+      if(!input.files || !input.files[0]) return;
+      const reader = new FileReader();
+      reader.onload = function(e){
+        document.querySelectorAll('.logo-placeholder img').forEach(img=>{img.src=e.target.result});
+      }
+      reader.readAsDataURL(input.files[0]);
+    }
+  </script>
+</body>
+</html>
